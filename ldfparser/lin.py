@@ -95,6 +95,11 @@ class Iso17987Version:
     def __str__(self) -> str:
         return f"ISO17987:{self.revision}"
 
+    def __float__(self) -> float:
+        # This function shall be removed once the properties on the LDF object
+        # have been deprecated and removed
+        return float(self.revision)
+
     def __eq__(self, o: object) -> bool:
         if isinstance(o, Iso17987Version):
             return self.revision == o.revision
@@ -157,6 +162,11 @@ class J2602Version:
 
     def __str__(self) -> str:
         return f"J2602_{self.part}_{self.major}.{self.minor}"
+
+    def __float__(self) -> float:
+        # This function shall be removed once the properties on the LDF object
+        # have been deprecated and removed
+        return self.major + self.minor * 0.1
 
     def __eq__(self, o: object) -> bool:
         """

@@ -103,6 +103,28 @@ def test_linversion_float(version, expected):
 
 @pytest.mark.unit()
 @pytest.mark.parametrize(
+    ('version', 'expected'),
+    [
+        (Iso17987Version(2015), 2015.0),
+        (Iso17987Version(2025), 2025.0),
+    ]
+)
+def test_iso17987version_float(version, expected):
+    assert float(version) == expected
+
+@pytest.mark.unit()
+@pytest.mark.parametrize(
+    ('version', 'expected'),
+    [
+        (J2602Version(1, 0, 1), 1.0),
+        (J2602Version(1, 1, 1), 1.1),
+    ]
+)
+def test_j2602version_float(version, expected):
+    assert float(version) == expected
+
+@pytest.mark.unit()
+@pytest.mark.parametrize(
     ('func', 'arg'),
     [
         (LIN_VERSION_1_3.__gt__, "2.0"),
