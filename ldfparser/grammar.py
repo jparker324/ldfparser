@@ -111,7 +111,14 @@ class LdfTransformer(Transformer):
         return ("frames", tree)
 
     def frame_definition(self, tree):
-        return {"name": tree[0], "frame_id": int(tree[1]), "publisher": tree[2], "length": tree[3] if len(tree) > 4 else None, "signals": tree[4] if len(tree) > 4 else tree[3]}
+        if len(tree) > 4:
+            return {"name": tree[0], "frame_id": int(tree[1]), "publisher": tree[2], "length": tree[3], "signals": tree[4]}
+        elif len(tree) == 4 and isinstance(tree[3], list):
+            return {"name": tree[0], "frame_id": int(tree[1]), "publisher": tree[2], "length": None, "signals": tree[3]}
+        elif len(tree) == 4:
+            return {"name": tree[0], "frame_id": int(tree[1]), "publisher": tree[2], "length": tree[3], "signals": []}
+        else:
+            return {"name": tree[0], "frame_id": int(tree[1]), "publisher": tree[2], "length": None, "signals": []}
 
     def frame_signals(self, tree):
         return tree[0:]

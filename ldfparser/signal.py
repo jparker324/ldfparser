@@ -67,6 +67,6 @@ class LinSignal:
                 raise ValueError(f"array signal {name}:{width} must be 8-64bits long")
             if len(init_value) != width / 8:
                 raise ValueError(f"array signal {name}:{width} init value doesn't match the width")
-        if isinstance(init_value, int) and (width < 1 or width > 16):
-            raise ValueError(f"scalar signal {name}:{width} must be 1-16 bits long")
+        if isinstance(init_value, int) and (width < 1 or width > 64):
+            raise ValueError(f"scalar signal {name}:{width} must be 1-64 bits long")
         return LinSignal(name, width, init_value)
